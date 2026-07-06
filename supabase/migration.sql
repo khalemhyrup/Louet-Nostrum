@@ -17,6 +17,32 @@ CREATE POLICY "Allow public read access for users" ON public.users
 CREATE POLICY "Allow users to update their own profile" ON public.users
     FOR UPDATE USING (auth.uid() = id);
 
+CREATE POLICY "Allow users to insert their own profile" ON public.users
+    FOR INSERT WITH CHECK (auth.uid() = id);
+
+-- Trigger Otomatis untuk sinkronisasi auth.users ke public.users saat Sign Up
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO public.users (id, email, full_name)
+    VALUES (
+        new.id,
+        new.email,
+        coalesce(new.raw_user_meta_data->>'full_name', '')
+    )
+    ON CONFLICT (id) DO UPDATE
+    SET email = EXCLUDED.email,
+        full_name = EXCLUDED.full_name;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Buat trigger setelah insert di auth.users
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+CREATE TRIGGER on_auth_user_created
+    AFTER INSERT ON auth.users
+    FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
 -- 2. Tabel Products
 CREATE TABLE IF NOT EXISTS public.products (
     id SERIAL PRIMARY KEY,
