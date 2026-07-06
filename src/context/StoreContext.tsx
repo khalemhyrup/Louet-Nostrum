@@ -373,7 +373,13 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   // Synchronize URL query params / pathname on load
   useEffect(() => {
     const handleLocationChange = () => {
-      const path = window.location.pathname;
+      let path = window.location.hash || '';
+      if (path.startsWith('#')) {
+        path = path.substring(1); // Remove the '#'
+      }
+      if (!path || path === '/') {
+        path = window.location.pathname;
+      }
       
       if (path === '/' || path === '/home') {
         setActivePage('home');
@@ -410,10 +416,12 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     };
 
     window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
     handleLocationChange();
 
     return () => {
       window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
     };
   }, []);
 
@@ -435,8 +443,9 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     else if (page === 'women') url = '/women';
     else if (page === 'kids') url = '/kids';
 
-    // Update Browser History API
-    window.history.pushState({}, '', url);
+    // Update Browser History API with Hash Routing
+    const hashUrl = url === '/' ? '#/' : `#${url}`;
+    window.history.pushState({}, '', hashUrl);
     setActivePage(page);
     setSelectedProductId(productId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
