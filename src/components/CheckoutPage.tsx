@@ -97,7 +97,7 @@ export const CheckoutPage: React.FC = () => {
           if (itemsErr) throw itemsErr;
         }
       } catch (err) {
-        console.warn('Could not save order history to database, proceeding locally:', err);
+        console.error('Error saving order to Supabase:', err);
       }
     }
 
