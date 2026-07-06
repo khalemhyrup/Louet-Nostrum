@@ -1,0 +1,6 @@
+{
+  "name": "Louet Nostrum",
+  "description": "A fully functional multi-page Nike shoe e-commerce store with detailed products, search overlay, multi-column navigation menu, shopping bag, favourites, and Supabase database integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
