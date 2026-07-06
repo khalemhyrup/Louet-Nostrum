@@ -374,7 +374,6 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   useEffect(() => {
     const handleLocationChange = () => {
       const path = window.location.pathname;
-      const params = new URLSearchParams(window.location.search);
       
       if (path === '/' || path === '/home') {
         setActivePage('home');
@@ -406,35 +405,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       } else if (path === '/kids') {
         setActivePage('kids');
       } else {
-        // Simple hash routing fallback
-        const hash = window.location.hash;
-        if (hash.startsWith('#/product/')) {
-          const id = parseInt(hash.replace('#/product/', ''), 10);
-          if (!isNaN(id)) {
-            setActivePage('product');
-            setSelectedProductId(id);
-          }
-        } else if (hash === '#/bag') {
-          setActivePage('bag');
-        } else if (hash === '#/favourites') {
-          setActivePage('favourites');
-        } else if (hash === '#/signin') {
-          setActivePage('signin');
-        } else if (hash === '#/signup') {
-          setActivePage('signup');
-        } else if (hash === '#/checkout') {
-          setActivePage('checkout');
-        } else if (hash === '#/products') {
-          setActivePage('products');
-        } else if (hash === '#/men') {
-          setActivePage('men');
-        } else if (hash === '#/women') {
-          setActivePage('women');
-        } else if (hash === '#/kids') {
-          setActivePage('kids');
-        } else {
-          setActivePage('home');
-        }
+        setActivePage('home');
       }
     };
 
@@ -450,6 +421,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const navigateTo = (page: string, productId: number | null = null) => {
     setSearchActive(false); // Close search when navigating
     setNavigationCount(prev => prev + 1);
+    
     let url = '/';
     if (page === 'home') url = '/';
     else if (page === 'product' && productId) url = `/product/${productId}`;
@@ -481,7 +453,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   // 1. Listen for Supabase Authentication
   useEffect(() => {
-    if (!supabase) {
+    if (!SUPABASE_CONFIG_STATUS.isConfigured) {
       // Offline/Local Auth Mock
       const storedUser = localStorage.getItem('ln_mock_user');
       if (storedUser) {
@@ -491,15 +463,30 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       return;
     }
 
+    const syncProfileToDatabase = async (userId: string, email: string, fullName: string) => {
+      try {
+        await supabase.from('users').upsert({
+          id: userId,
+          email: email,
+          full_name: fullName
+        });
+      } catch (err) {
+        console.error('Error syncing profile to public.users:', err);
+      }
+    };
+
     const initAuth = async () => {
       try {
         const { data: { session } } = await supabase.auth.getSession();
         if (session?.user) {
+          const emailVal = session.user.email || '';
+          const fullNameVal = session.user.user_metadata?.full_name || '';
           setUser({
             id: session.user.id,
-            email: session.user.email || '',
-            full_name: session.user.user_metadata?.full_name || ''
+            email: emailVal,
+            full_name: fullNameVal
           });
+          syncProfileToDatabase(session.user.id, emailVal, fullNameVal);
         }
       } catch (err) {
         console.error('Error fetching session:', err);
@@ -513,11 +500,14 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         if (session?.user) {
+          const emailVal = session.user.email || '';
+          const fullNameVal = session.user.user_metadata?.full_name || '';
           setUser({
             id: session.user.id,
-            email: session.user.email || '',
-            full_name: session.user.user_metadata?.full_name || ''
+            email: emailVal,
+            full_name: fullNameVal
           });
+          syncProfileToDatabase(session.user.id, emailVal, fullNameVal);
         } else {
           setUser(null);
         }
@@ -542,7 +532,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   // Sign out helper
   const signOut = async () => {
-    if (supabase) {
+    if (SUPABASE_CONFIG_STATUS.isConfigured) {
       await supabase.auth.signOut();
     }
     setUser(null);
@@ -556,7 +546,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   useEffect(() => {
     const fetchProducts = async () => {
       setLoadingProducts(true);
-      if (!supabase) {
+      if (!SUPABASE_CONFIG_STATUS.isConfigured) {
         // Graceful mock products load
         setProducts(SEED_PRODUCTS);
         setLoadingProducts(false);
@@ -593,7 +583,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const loadCartAndFavourites = async () => {
       // Clear or load based on user
       if (user) {
-        if (supabase) {
+        if (SUPABASE_CONFIG_STATUS.isConfigured) {
           try {
             // Load Cart from Supabase
             const { data: cartData, error: cartError } = await supabase

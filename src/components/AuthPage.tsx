@@ -12,6 +12,23 @@ export const AuthPage: React.FC = () => {
   useEffect(() => {
     setIsSignUp(activePage === 'signup');
   }, [activePage]);
+
+  useEffect(() => {
+    // Automatically sign out and clear any existing session when entering the AuthPage
+    // to prevent mixing up new users/registrations with old cached accounts (like "farros")
+    const clearSessionSilently = async () => {
+      try {
+        if (supabase) {
+          await supabase.auth.signOut();
+        }
+      } catch (e) {
+        console.error('Silent sign out error:', e);
+      }
+      setUserProfile(null);
+    };
+    clearSessionSilently();
+  }, []);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -144,17 +161,15 @@ export const AuthPage: React.FC = () => {
       </div>
 
       {/* Database Connection Alert Banner */}
-      <div className="bg-[#f5f5f5] rounded-xl p-3 mb-6 flex items-start gap-2.5 border border-gray-100" id="sandbox-info-banner">
-        <Sparkles size={16} className="text-amber-500 flex-shrink-0 mt-0.5" />
-        <div className="text-[10px] text-gray-500 font-medium leading-relaxed">
-          {supabaseConfig.isConfigured ? (
-            <span className="text-green-600 font-bold">● Supabase Active:</span>
-          ) : (
+      {!supabaseConfig.isConfigured && (
+        <div className="bg-[#f5f5f5] rounded-xl p-3 mb-6 flex items-start gap-2.5 border border-gray-100" id="sandbox-info-banner">
+          <Sparkles size={16} className="text-amber-500 flex-shrink-0 mt-0.5" />
+          <div className="text-[10px] text-gray-500 font-medium leading-relaxed">
             <span className="text-amber-600 font-bold">● Local Sandbox Mode:</span>
-          )}
-          {' '}Your credentials will be handled dynamically. Feel free to use any demo inputs to explore the private wishlist and bag syncing.
+            {' '}Your credentials will be handled dynamically. Feel free to use any demo inputs to explore the private wishlist and bag syncing.
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Form Card */}
       <form onSubmit={handleSubmit} className="space-y-4" id="auth-form">
