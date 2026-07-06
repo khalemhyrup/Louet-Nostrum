@@ -155,7 +155,7 @@ export const AllProductsPage: React.FC = () => {
         }
 
         if (selectedCategory === 'Jordan') return name.includes('jordan');
-        if (selectedCategory === 'Lifestyle') return cat.includes('lifestyle') || cat.includes('casual');
+        if (selectedCategory === 'Lifestyle') return cat.includes('lifestyle') || cat.includes('casual') || sport.includes('lifestyle') || sport.includes('casual');
         if (selectedCategory === 'Training & Gym') return sport.includes('training') || sport.includes('gym');
         
         return cat.includes(selectedCategory.toLowerCase()) || sport.includes(selectedCategory.toLowerCase());
