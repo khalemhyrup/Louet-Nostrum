@@ -1,50 +1,36 @@
 import React from 'react';
 
+// 1. Impor langsung gambar PNG dari folder assets
+import logoBlack from '../assets/louet-nostrum-black.png';
+import logoWhite from '../assets/louet-nostrum-white.png';
+
 interface LogoProps {
   className?: string;
-  size?: number; // width and height of the monogram portion
+  size?: number;
   variant?: 'full' | 'monogram' | 'text-only' | 'horizontal';
-  color?: string; // e.g. 'black', 'white'
+  color?: string; // 'black' atau 'white'
 }
 
 export const LouetNostrumLogo: React.FC<LogoProps> = ({
   className = '',
   size = 40,
   variant = 'horizontal',
-  color = 'currentColor'
+  color = 'black'
 }) => {
-  // SVG Monogram portion (the intertwined L and N)
+  // 2. Tentukan gambar mana yang dipakai berdasarkan properti warna/kelas
+  const isWhite = color === 'white' || color === '#ffffff' || className.includes('text-white');
+  const logoSrc = isWhite ? logoWhite : logoBlack;
+
   const renderMonogram = (customSize: number) => (
-    <svg
+    // 3. Tampilkan gambar PNG menggunakan tag <img>
+    <img
+      src={logoSrc}
       width={customSize}
       height={customSize}
-      viewBox="0 0 100 100"
-      className="select-none"
-      style={{ overflow: 'visible' }}
-    >
-      <g fill={color} style={{ fontFamily: '"Prata", "Cinzel", "Georgia", serif' }}>
-        {/* L letter */}
-        <text
-          x="12"
-          y="76"
-          fontSize="82"
-          fontWeight="400"
-          letterSpacing="-0.05em"
-        >
-          L
-        </text>
-        {/* N letter overlapping */}
-        <text
-          x="35"
-          y="78"
-          fontSize="72"
-          fontWeight="400"
-          letterSpacing="-0.05em"
-        >
-          N
-        </text>
-      </g>
-    </svg>
+      alt="LN Monogram"
+      className="select-none object-contain"
+      referrerPolicy="no-referrer"
+    />
   );
 
   if (variant === 'monogram') {
