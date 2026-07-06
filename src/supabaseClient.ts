@@ -1,22 +1,18 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Retrieve environment variables with fallback
-const meta = import.meta as any;
-const env = meta.env || {};
 const win = typeof window !== 'undefined' ? (window as any) : {};
 const winEnv = win.ENV || {};
 
 const supabaseUrl = (
   winEnv.VITE_SUPABASE_URL ||
-  env.VITE_SUPABASE_URL || 
-  env.NEXT_PUBLIC_SUPABASE_URL || 
+  import.meta.env.VITE_SUPABASE_URL || 
   ''
 ).trim();
 
 const supabaseAnonKey = (
   winEnv.VITE_SUPABASE_ANON_KEY ||
-  env.VITE_SUPABASE_ANON_KEY || 
-  env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 
+  import.meta.env.VITE_SUPABASE_ANON_KEY || 
   ''
 ).trim();
 
