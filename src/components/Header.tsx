@@ -112,7 +112,7 @@ export const Header: React.FC = () => {
     } else if (catId === 'women') {
       setSelectedGenders(['Women']);
     } else if (catId === 'kids') {
-      setSelectedGenders(['Unisex']);
+      setSelectedGenders(['Kids']);
     }
 
     // 2. Specific filter matching
@@ -131,6 +131,32 @@ export const Header: React.FC = () => {
         setSelectedCategory('Basketball');
       } else if (itemLower.includes('gym') || itemLower.includes('training')) {
         setSelectedCategory('Training & Gym');
+      } else {
+        setSelectedCategory(item);
+      }
+    } else if (colTitle === 'Clothing') {
+      if (itemLower.includes('all clothing') || itemLower === 'clothing') {
+        setSelectedCategory('All Clothing');
+      } else if (itemLower.includes('bra')) {
+        setSelectedCategory('Sports Bras');
+      } else if (itemLower.includes('tops') || itemLower.includes('t-shirts')) {
+        setSelectedCategory('Tops & T-Shirts');
+      } else if (itemLower.includes('pants') || itemLower.includes('leggings')) {
+        setSelectedCategory('Pants & Leggings');
+      } else if (itemLower.includes('shorts')) {
+        setSelectedCategory('Shorts');
+      } else if (itemLower.includes('hoodies') || itemLower.includes('sweatshirts')) {
+        setSelectedCategory('Hoodies & Sweatshirts');
+      } else if (itemLower.includes('jackets') || itemLower.includes('gilets')) {
+        setSelectedCategory('Jackets & Gilets');
+      } else if (itemLower.includes('skirts') || itemLower.includes('dresses')) {
+        setSelectedCategory('Skirts & Dresses');
+      } else if (itemLower.includes('maternity')) {
+        setSelectedCategory('Nike Maternity');
+      } else if (itemLower.includes('plus size') || itemLower.includes('curve')) {
+        setSelectedCategory('Plus Size');
+      } else if (itemLower.includes('all conditions gear') || itemLower.includes('acg')) {
+        setSelectedCategory('All Conditions Gear');
       } else {
         setSelectedCategory(item);
       }
@@ -215,6 +241,10 @@ export const Header: React.FC = () => {
           items: ['All Shoes', 'Lifestyle', 'Running', 'Football', 'Basketball', 'Gym & Training']
         },
         {
+          title: 'Clothing',
+          items: ['All Clothing', 'Tops & T-Shirts', 'Hoodies & Sweatshirts', 'Jackets & Gilets', 'Pants & Leggings', 'Shorts']
+        },
+        {
           title: 'Shop By Sport',
           items: ['Running', 'Football', 'Basketball', 'Training']
         }
@@ -233,6 +263,10 @@ export const Header: React.FC = () => {
           items: ['All Shoes', 'Lifestyle', 'Running', 'Gym & Training', 'Platform Shoes']
         },
         {
+          title: 'Clothing',
+          items: ['All Clothing', 'Sports Bras', 'Tops & T-Shirts', 'Hoodies & Sweatshirts', 'Jackets & Gilets', 'Pants & Leggings', 'Shorts', 'Skirts & Dresses', 'Nike Maternity']
+        },
+        {
           title: 'Shop By Sport',
           items: ['Running', 'Training & Gym', 'Yoga', 'Tennis']
         }
@@ -249,6 +283,10 @@ export const Header: React.FC = () => {
         {
           title: 'Shoes',
           items: ['All Kids Shoes', 'Older Kids (8-15 yrs)', 'Younger Kids (3-7 yrs)', 'Babies & Toddlers (0-3 yrs)']
+        },
+        {
+          title: 'Clothing',
+          items: ['All Kids Clothing', 'Tops & T-Shirts', 'Hoodies & Sweatshirts', 'Pants & Leggings', 'Shorts']
         },
         {
           title: 'Shop By Sport',
@@ -392,7 +430,7 @@ export const Header: React.FC = () => {
               {/* MEGA DROPDOWN (Nike Style, image_5.png) */}
               {activeMegaMenu === cat.id && (
                 <div 
-                  className={`absolute left-0 right-0 top-full bg-white border-t border-gray-100 shadow-xl py-10 px-24 grid ${cat.id === 'sale' ? 'grid-cols-5' : 'grid-cols-4'} gap-8 z-50 animate-fade-in-down transition-all`}
+                  className={`absolute left-0 right-0 top-full bg-white border-t border-gray-100 shadow-xl py-10 px-24 grid ${['sale', 'men', 'women', 'kids'].includes(cat.id) ? 'grid-cols-5' : 'grid-cols-3'} gap-8 z-50 animate-fade-in-down transition-all`}
                   onMouseEnter={() => handleMouseEnter(cat.id)}
                   onMouseLeave={handleMouseLeave}
                   id={`mega-menu-${cat.id}`}

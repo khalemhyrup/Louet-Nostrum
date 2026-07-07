@@ -1,10 +1,20 @@
-import React, { useRef } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 
 export const LandingPage: React.FC = () => {
-  const { products, navigateTo } = useStore();
+  const { products, navigateTo, setSelectedCategory, setSelectedGenders, resetAllFilters } = useStore();
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  const handlePrev = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const handleNext = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
 
   // Curated lists
   const freshDrops = products.filter(p => p.is_fresh_drop);
@@ -24,6 +34,77 @@ export const LandingPage: React.FC = () => {
       });
     }
   };
+
+  const slides = [
+    {
+      subtitle: "Retro Classics Reborn",
+      title: "DON'T PLAY BY THE BOOK",
+      description: "Vintage athletic designs tailored for contemporary performance. Built to withstand your daily grind with immaculate responsive comfort.",
+      image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1600&auto=format&fit=crop",
+      primaryBtnText: "Shop Lifestyle",
+      onClickPrimary: () => {
+        resetAllFilters();
+        setSelectedGenders([]);
+        setSelectedCategory('Lifestyle');
+        navigateTo('products');
+      },
+      secondaryBtnText: "Explore All",
+      onClickSecondary: () => {
+        resetAllFilters();
+        setSelectedGenders([]);
+        setSelectedCategory('All');
+        navigateTo('products');
+      }
+    },
+    {
+      subtitle: "Engineered for Velocity",
+      title: "PUSH YOUR LIMITS",
+      description: "Ultra-responsive cushioning meets lightweight athletic engineering. Elevate your everyday run with next-generation speed and energy return.",
+      image: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=1600&auto=format&fit=crop",
+      primaryBtnText: "Shop Running",
+      onClickPrimary: () => {
+        resetAllFilters();
+        setSelectedGenders([]);
+        setSelectedCategory('Running');
+        navigateTo('products');
+      },
+      secondaryBtnText: "Explore All",
+      onClickSecondary: () => {
+        resetAllFilters();
+        setSelectedGenders([]);
+        setSelectedCategory('All');
+        navigateTo('products');
+      }
+    },
+    {
+      subtitle: "Maximum Elevation & Grip",
+      title: "OWN THE COURT",
+      description: "Superior lockdown control, robust cushioning, and outstanding multidirectional traction built for players who dominate.",
+      image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=1600&auto=format&fit=crop",
+      primaryBtnText: "Shop Basketball",
+      onClickPrimary: () => {
+        resetAllFilters();
+        setSelectedGenders([]);
+        setSelectedCategory('Basketball');
+        navigateTo('products');
+      },
+      secondaryBtnText: "Explore All",
+      onClickSecondary: () => {
+        resetAllFilters();
+        setSelectedGenders([]);
+        setSelectedCategory('All');
+        navigateTo('products');
+      }
+    }
+  ];
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [slides.length, isPlaying]);
 
   const sportsList = [
     {
@@ -56,36 +137,116 @@ export const LandingPage: React.FC = () => {
       </div>
 
       {/* 2. HERO BANNER */}
-      <div className="relative px-6 md:px-12 pt-4" id="hero-banner-section">
-        <div className="w-full relative h-[450px] md:h-[620px] rounded-2xl overflow-hidden bg-black flex items-center">
-          <img 
-            src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1600&auto=format&fit=crop" 
-            alt="Nike Retro Running" 
-            className="absolute inset-0 w-full h-full object-cover opacity-85 object-center scale-105 hover:scale-100 transition-transform duration-1000"
-            referrerPolicy="no-referrer"
-          />
-          {/* Bottom center text overlay */}
-          <div className="absolute inset-x-0 bottom-12 flex flex-col items-center text-center px-4 z-10 text-white">
-            <span className="text-xs font-bold tracking-widest uppercase mb-2">Retro Classics Reborn</span>
-            <h2 className="text-4xl md:text-6xl font-black italic tracking-tighter uppercase mb-4" style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}>
-              DON'T PLAY BY THE BOOK
-            </h2>
-            <p className="text-xs md:text-sm max-w-lg mb-6 text-gray-200 leading-relaxed font-medium">
-              Vintage athletic designs tailored for contemporary performance. Built to withstand your daily grind with immaculate responsive comfort.
-            </p>
-            <button 
-              onClick={() => {
-                const target = freshDrops[0];
-                if (target) navigateTo('product', target.id);
-                else navigateTo('home');
-              }}
-              className="bg-white hover:bg-gray-200 text-black font-bold text-xs md:text-sm px-6 py-3 rounded-full cursor-pointer shadow-lg hover:scale-105 transition-all"
+      <div className="w-full relative overflow-hidden bg-black group/hero" id="hero-banner-section">
+        <div className="relative w-full h-[300px] sm:h-[450px] md:h-[620px] flex items-center">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentSlide}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1 }}
+              className="absolute inset-0 w-full h-full"
             >
-              Shop New Arrivals
+              <img 
+                src={slides[currentSlide].image} 
+                alt={slides[currentSlide].title} 
+                className="absolute inset-0 w-full h-full object-cover opacity-85 object-center scale-105"
+                referrerPolicy="no-referrer"
+              />
+              
+              {/* Bottom center text overlay */}
+              <div className="absolute inset-x-0 bottom-12 flex flex-col items-center text-center px-6 z-10 text-white">
+                <span className="text-xs font-bold tracking-widest uppercase mb-2">
+                  {slides[currentSlide].subtitle}
+                </span>
+                <h2 className="text-4xl md:text-6xl font-black italic tracking-tighter uppercase mb-4" style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}>
+                  {slides[currentSlide].title}
+                </h2>
+                <p className="text-xs md:text-sm max-w-lg mb-6 text-gray-200 leading-relaxed font-medium">
+                  {slides[currentSlide].description}
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <button 
+                    onClick={slides[currentSlide].onClickPrimary}
+                    className="bg-white hover:bg-gray-200 text-black font-bold text-xs md:text-sm px-6 py-3 rounded-full cursor-pointer shadow-lg hover:scale-105 transition-all"
+                  >
+                    {slides[currentSlide].primaryBtnText}
+                  </button>
+                  <button 
+                    onClick={slides[currentSlide].onClickSecondary}
+                    className="bg-transparent border border-white hover:bg-white/10 text-white font-bold text-xs md:text-sm px-6 py-3 rounded-full cursor-pointer shadow-lg hover:scale-105 transition-all"
+                  >
+                    {slides[currentSlide].secondaryBtnText}
+                  </button>
+                </div>
+              </div>
+              {/* Soft dark vignette gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Left Arrow Button (Subtle & Small) */}
+          <button
+            onClick={() => handlePrev()}
+            className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-20 bg-black/30 hover:bg-black/60 text-white/80 hover:text-white p-2 rounded-full backdrop-blur-xs transition-all cursor-pointer opacity-0 group-hover/hero:opacity-100 focus:opacity-100 shadow-md"
+            aria-label="Previous slide"
+          >
+            <ChevronLeft size={16} />
+          </button>
+
+          {/* Right Arrow Button (Subtle & Small) */}
+          <button
+            onClick={() => handleNext()}
+            className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-20 bg-black/30 hover:bg-black/60 text-white/80 hover:text-white p-2 rounded-full backdrop-blur-xs transition-all cursor-pointer opacity-0 group-hover/hero:opacity-100 focus:opacity-100 shadow-md"
+            aria-label="Next slide"
+          >
+            <ChevronRight size={16} />
+          </button>
+
+          {/* Dots, Stop, and Navigation Central Controller at the bottom */}
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center space-x-3 z-20 bg-black/40 px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/10">
+            {/* Prev icon */}
+            <button
+              onClick={() => handlePrev()}
+              className="text-white/60 hover:text-white transition-colors cursor-pointer p-0.5"
+              aria-label="Previous slide"
+            >
+              <ChevronLeft size={14} />
+            </button>
+
+            {/* Stop/Play Button */}
+            <button
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="text-white/60 hover:text-white transition-colors cursor-pointer p-0.5"
+              aria-label={isPlaying ? "Stop autoplay" : "Start autoplay"}
+            >
+              {isPlaying ? <Pause size={12} /> : <Play size={12} />}
+            </button>
+
+            {/* Dots */}
+            <div className="flex space-x-1.5 items-center">
+              {slides.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSlide(index)}
+                  className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                    currentSlide === index ? 'bg-white scale-125' : 'bg-white/40 hover:bg-white/65'
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            {/* Next icon */}
+            <button
+              onClick={() => handleNext()}
+              className="text-white/60 hover:text-white transition-colors cursor-pointer p-0.5"
+              aria-label="Next slide"
+            >
+              <ChevronRight size={14} />
             </button>
           </div>
-          {/* Soft dark vignette gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
         </div>
       </div>
 
