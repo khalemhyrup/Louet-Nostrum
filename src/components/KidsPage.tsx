@@ -47,35 +47,35 @@ export const KidsPage: React.FC = () => {
   const spotlightItems: SpotlightItem[] = [
     {
       name: 'Air Jordan 1 Low',
-      image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/d4557f58-2c55-450f-a244-b913b51f63da/image.png'
     },
     {
       name: 'Dunk Low Kids',
-      image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/5c8ddc12-b3ef-435a-925b-74956592b002/image.png'
     },
     {
       name: 'Air Force 1 Kids',
-      image: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/0a3023fb-9866-452b-af0f-3a6d6f998c57/image.png'
     },
     {
       name: 'Kids Pegasus 42',
-      image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/e9ef1c77-2aaa-48b5-a421-d939bb7e3c4f/image.png'
     },
     {
-      name: 'Cortez Toddler',
-      image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=300&auto=format&fit=crop'
+      name: 'Retro Running',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/9e5c68ce-f5f7-4520-8601-470004e22adf/image.png'
     },
     {
       name: 'Air Max Kids',
-      image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/5cda87f5-4d27-4de0-ab02-aa0aa9628eb0/image.png'
     },
     {
-      name: 'Sandals & Slides',
-      image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?q=80&w=300&auto=format&fit=crop'
+      name: 'Flex Runner',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/d78b2ab0-9808-436e-a916-eaa840f3cd86/image.png'
     },
     {
-      name: 'Playground Air',
-      image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?q=80&w=300&auto=format&fit=crop'
+      name: 'Vomero',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/fa679589-bd5c-4652-bae6-8a81935d015f/image.png'
     }
   ];
 
@@ -210,15 +210,18 @@ export const KidsPage: React.FC = () => {
         <div className="w-10 hidden md:block" />
       </div>
 
-      {/* 2. HIGH-IMPACT HERO BANNER */}
-      <div className="px-6 md:px-12 pt-4" id="kids-hero-section">
-        <div className="relative w-full h-[450px] md:h-[640px] rounded-2xl overflow-hidden bg-neutral-900 flex items-center">
-          <img 
-            src="https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?q=80&w=1600&auto=format&fit=crop" 
-            alt="Kids Playground Athletes" 
-            className="absolute inset-0 w-full h-full object-cover opacity-90 object-center transition-transform duration-1000"
-            referrerPolicy="no-referrer"
-          />
+      {/* 2. HIGH-IMPACT VIDEO/IMAGE BANNER */}
+      <div className="w-full" id="kids-hero-section">
+        <div className="relative w-full h-[300px] sm:h-[450px] md:h-[640px] overflow-hidden bg-neutral-900 flex items-center">
+          <iframe
+            src="https://www.youtube.com/embed/SbR_s41aUC0?autoplay=1&mute=1&loop=1&playlist=SbR_s41aUC0&controls=0&showinfo=0&rel=0&iv_load_policy=3&playsinline=1"
+            title="YouTube video player"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="absolute inset-0 w-full h-full scale-[1.35] pointer-events-none opacity-85 object-cover"
+          ></iframe>
           {/* Bottom left overlay */}
           <div className="absolute inset-x-0 bottom-12 flex flex-col items-start px-8 md:px-16 z-10 text-white max-w-2xl">
             <span className="text-xs font-bold tracking-wider uppercase mb-2 bg-black/40 px-3 py-1 rounded backdrop-blur-sm">Playground Elite</span>
@@ -244,7 +247,7 @@ export const KidsPage: React.FC = () => {
             </div>
           </div>
           {/* Subtle dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
         </div>
       </div>
 

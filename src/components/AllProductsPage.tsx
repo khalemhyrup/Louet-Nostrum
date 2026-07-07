@@ -2,6 +2,67 @@ import React, { useState, useMemo } from 'react';
 import { useStore } from '../context/StoreContext';
 import { SlidersHorizontal, ChevronDown, ChevronUp, Check, Heart } from 'lucide-react';
 
+const isShoeProduct = (p: { category: string; name: string }): boolean => {
+  const cat = (p.category || '').toLowerCase();
+  const name = (p.name || '').toLowerCase();
+  return (
+    cat.includes('shoes') ||
+    cat.includes('shoe') ||
+    cat.includes('sneaker') ||
+    cat.includes('footwear') ||
+    cat.includes('boot') ||
+    cat.includes('sandal') ||
+    cat.includes('slide') ||
+    cat.includes('cleat') ||
+    cat.includes('sepatu') ||
+    cat.includes('selop') ||
+    name.includes('low gs') ||
+    name.includes('sepatu') ||
+    name.includes('retro') ||
+    name.includes('force 1') ||
+    name.includes('dunk') ||
+    name.includes('max') ||
+    name.includes('pegasus') ||
+    name.includes('vomero') ||
+    name.includes('cortez') ||
+    name.includes('astrograbber') ||
+    name.includes('metcon')
+  );
+};
+
+const isGearProduct = (p: { category: string; name: string }): boolean => {
+  const cat = (p.category || '').toLowerCase();
+  const name = (p.name || '').toLowerCase();
+  return (
+    cat.includes('gear') ||
+    cat.includes('accessory') ||
+    cat.includes('bag') ||
+    cat.includes('backpack') ||
+    cat.includes('sock') ||
+    cat.includes('hat') ||
+    cat.includes('cap') ||
+    cat.includes('equipment') ||
+    cat.includes('ball') ||
+    cat.includes('glove') ||
+    cat.includes('bottle') ||
+    cat.includes('tas') ||
+    cat.includes('kaos kaki') ||
+    cat.includes('topi') ||
+    cat.includes('aksesoris') ||
+    cat.includes('peralatan') ||
+    name.includes('sock') ||
+    name.includes('bag') ||
+    name.includes('backpack') ||
+    name.includes('cap') ||
+    name.includes('hat')
+  );
+};
+
+const isClothingProduct = (p: { category: string; name: string }): boolean => {
+  if (isShoeProduct(p) || isGearProduct(p)) return false;
+  return true;
+};
+
 export const AllProductsPage: React.FC = () => {
   const { 
     products, 
@@ -24,7 +85,8 @@ export const AllProductsPage: React.FC = () => {
     setSortBy,
     showOnlySale,
     setShowOnlySale,
-    resetAllFilters
+    resetAllFilters,
+    searchQuery
   } = useStore();
 
   // Sidebar expand/collapse states
@@ -135,12 +197,48 @@ export const AllProductsPage: React.FC = () => {
   const processedProducts = useMemo(() => {
     let result = [...products];
 
+    const isClothingSelected = [
+      'clothing', 'all clothing', 'performance essentials', 'tops & t-shirts', 
+      'sports bras', 'pants & leggings', 'shorts', 'hoodies & sweatshirts', 
+      'jackets & gilets', 'skirts & dresses', 'modest wear', 'nike maternity', 
+      'plus size', 'all conditions gear'
+    ].includes(selectedCategory.toLowerCase());
+
     // 1. Sidebar Category List selection (e.g. "Lifestyle", "Jordan")
-    if (selectedCategory !== 'All') {
+    if (selectedCategory === 'All') {
+      result = result.filter(p => {
+        // If a search is happening, show both shoes and clothing
+        if (searchQuery.trim() !== '') return true;
+        // Otherwise, only show shoes
+        return isShoeProduct(p);
+      });
+    } else {
       result = result.filter(p => {
         const cat = p.category.toLowerCase();
         const sport = (p.sport || '').toLowerCase();
         const name = p.name.toLowerCase();
+
+        if (isClothingSelected) {
+          const sel = selectedCategory.toLowerCase();
+          if (sel === 'clothing' || sel === 'all clothing') {
+            return isClothingProduct(p);
+          }
+          if (!isClothingProduct(p)) return false;
+          
+          if (sel === 'performance essentials') return name.includes('pro') || name.includes('dri-fit') || cat.includes('pro') || name.includes('rival') || cat.includes('dri-fit') || cat.includes('performance');
+          if (sel === 'tops & t-shirts') return cat.includes('top') || cat.includes('shirt') || cat.includes('tee') || name.includes('tee') || name.includes('shirt') || cat.includes('jersey') || name.includes('jersey');
+          if (sel === 'sports bras') return cat.includes('bra') || name.includes('bra');
+          if (sel === 'pants & leggings') return cat.includes('pant') || cat.includes('trouser') || cat.includes('tight') || cat.includes('legging') || cat.includes('jogger') || name.includes('pant') || name.includes('leggings') || name.includes('tights');
+          if (sel === 'shorts') return cat.includes('shorts') || name.includes('shorts') || cat.includes('short') || name.includes('short');
+          if (sel === 'hoodies & sweatshirts') return cat.includes('hoodie') || cat.includes('sweatshirt') || cat.includes('crew') || name.includes('hoodie') || name.includes('sweatshirt');
+          if (sel === 'jackets & gilets') return cat.includes('jacket') || name.includes('jacket') || name.includes('windrunner') || cat.includes('gilet') || name.includes('gilet') || cat.includes('vest') || name.includes('vest');
+          if (sel === 'skirts & dresses') return cat.includes('skirt') || name.includes('skirt') || cat.includes('dress') || name.includes('dress');
+          if (sel === 'modest wear') return cat.includes('modest') || name.includes('modest') || cat.includes('hijab') || name.includes('hijab');
+          if (sel === 'nike maternity') return cat.includes('maternity') || name.includes('maternity') || name.includes('mom');
+          if (sel === 'plus size') return cat.includes('plus') || name.includes('plus') || cat.includes('curve') || name.includes('curve');
+          if (sel === 'all conditions gear') return cat.includes('acg') || name.includes('acg') || sport.includes('acg');
+          return false;
+        }
 
         if (showOnlySale) {
           const selCatLower = selectedCategory.toLowerCase();
@@ -166,11 +264,28 @@ export const AllProductsPage: React.FC = () => {
     if (selectedGenders.length > 0) {
       result = result.filter(p => {
         const cat = p.category.toLowerCase();
+        const name = p.name.toLowerCase();
         return selectedGenders.some(gender => {
-          if (gender === 'Men') return cat.includes('men') && !cat.includes('women') && !cat.includes('kid');
-          if (gender === 'Women') return cat.includes('women') && !cat.includes('kid');
-          if (gender === 'Kids') return cat.includes('kid');
-          if (gender === 'Unisex') return cat.includes('unisex') || (!cat.includes('men') && !cat.includes('women') && !cat.includes('kid'));
+          if (gender === 'Men') {
+            const hasMen = cat.includes('men') || cat.includes('pria') || name.includes('men') || name.includes('pria');
+            const hasWomen = cat.includes('women') || cat.includes('wanita') || name.includes('women') || name.includes('wanita');
+            const hasKid = cat.includes('kid') || cat.includes('anak') || name.includes('kid') || name.includes('anak');
+            return hasMen && !hasWomen && !hasKid;
+          }
+          if (gender === 'Women') {
+            const hasWomen = cat.includes('women') || cat.includes('wanita') || name.includes('women') || name.includes('wanita');
+            const hasKid = cat.includes('kid') || cat.includes('anak') || name.includes('kid') || name.includes('anak');
+            return hasWomen && !hasKid;
+          }
+          if (gender === 'Kids') {
+            return cat.includes('kid') || cat.includes('anak') || name.includes('kid') || name.includes('anak');
+          }
+          if (gender === 'Unisex') {
+            const hasMen = cat.includes('men') || cat.includes('pria') || name.includes('men') || name.includes('pria');
+            const hasWomen = cat.includes('women') || cat.includes('wanita') || name.includes('women') || name.includes('wanita');
+            const hasKid = cat.includes('kid') || cat.includes('anak') || name.includes('kid') || name.includes('anak');
+            return cat.includes('unisex') || name.includes('unisex') || (!hasMen && !hasWomen && !hasKid);
+          }
           return false;
         });
       });
@@ -234,6 +349,46 @@ export const AllProductsPage: React.FC = () => {
     resetAllFilters();
   };
 
+  const getClothingCategories = () => {
+    // If kids ONLY is selected, return empty list (no clothing for kids)
+    if (selectedGenders.length === 1 && selectedGenders.includes('Kids')) {
+      return [];
+    }
+
+    // Default full list
+    const list = [
+      'All Clothing',
+      'Performance Essentials',
+      'Tops & T-Shirts',
+      'Sports Bras',
+      'Pants & Leggings',
+      'Shorts',
+      'Hoodies & Sweatshirts',
+      'Jackets & Gilets',
+      'Skirts & Dresses',
+      'Modest Wear',
+      'Nike Maternity',
+      'Plus Size',
+      'All Conditions Gear'
+    ];
+
+    // If Men is selected and Women is NOT, filter out sports bras, skirts/dresses, maternity
+    if (selectedGenders.includes('Men') && !selectedGenders.includes('Women')) {
+      return list.filter(cat => cat !== 'Sports Bras' && cat !== 'Skirts & Dresses' && cat !== 'Nike Maternity');
+    }
+
+    return list;
+  };
+
+  const clothingCategoriesToShow = getClothingCategories();
+
+  const isClothingSelected = [
+    'clothing', 'all clothing', 'performance essentials', 'tops & t-shirts', 
+    'sports bras', 'pants & leggings', 'shorts', 'hoodies & sweatshirts', 
+    'jackets & gilets', 'skirts & dresses', 'modest wear', 'nike maternity', 
+    'plus size', 'all conditions gear'
+  ].includes(selectedCategory.toLowerCase());
+
   const activeFiltersCount = 
     (selectedCategory !== 'All' ? 1 : 0) +
     selectedGenders.length +
@@ -259,7 +414,9 @@ export const AllProductsPage: React.FC = () => {
               : selectedCategory 
             : selectedCategory === 'All' 
               ? "All Shoes" 
-              : `${selectedCategory}'s Shoes`
+              : isClothingSelected
+                ? selectedCategory
+                : `${selectedCategory}'s Shoes`
           } ({processedProducts.length})
         </h1>
 
@@ -318,13 +475,14 @@ export const AllProductsPage: React.FC = () => {
         
         {/* Left Sidebar Filters */}
         {showFilters && (
-          <aside className="w-[240px] shrink-0 hidden md:block select-none" id="nike-left-filters-sidebar">
+          <aside className="w-[240px] shrink-0 hidden md:block select-none pb-20" id="nike-left-filters-sidebar">
             {/* Scrollable Categories List */}
-            <div className="max-h-[320px] overflow-y-auto pr-2 scrollbar-none space-y-3 mb-8 border-b border-gray-100 pb-6" id="sidebar-categories-list">
+            <div className="max-h-[300px] overflow-y-auto pr-2 scrollbar-none space-y-3 mb-6" id="sidebar-categories-list">
+              <h3 className="text-sm font-semibold text-black uppercase tracking-wider mb-2">Shoes</h3>
               <button
                 onClick={() => setSelectedCategory('All')}
                 className={`block text-sm font-medium text-left w-full cursor-pointer hover:text-neutral-500 transition-colors ${
-                  selectedCategory === 'All' ? 'font-black text-black underline underline-offset-4' : 'text-black'
+                  selectedCategory === 'All' ? 'font-black text-black underline underline-offset-4' : 'text-neutral-600'
                 }`}
               >
                 {showOnlySale ? 'Shop All Sale' : 'All Shoes'}
@@ -334,13 +492,33 @@ export const AllProductsPage: React.FC = () => {
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`block text-sm font-medium text-left w-full cursor-pointer hover:text-neutral-500 transition-colors ${
-                    selectedCategory === cat ? 'font-black text-black underline underline-offset-4' : 'text-black'
+                    selectedCategory === cat ? 'font-black text-black underline underline-offset-4' : 'text-neutral-600'
                   }`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
+
+            {/* Scrollable Clothing Categories List */}
+            {clothingCategoriesToShow.length > 0 && (
+              <div className="border-t border-gray-100 pt-6 pb-6 mb-4" id="sidebar-clothing-list">
+                <h3 className="text-sm font-semibold text-black uppercase tracking-wider mb-3">Clothing</h3>
+                <div className="max-h-[300px] overflow-y-auto pr-2 scrollbar-none space-y-3">
+                  {clothingCategoriesToShow.map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`block text-sm font-medium text-left w-full cursor-pointer hover:text-neutral-500 transition-colors ${
+                        selectedCategory === cat ? 'font-black text-black underline underline-offset-4' : 'text-neutral-600'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Collapse Accordions */}
             <div className="space-y-6" id="accordion-filters-stack">

@@ -13,6 +13,7 @@ export interface Product {
   is_fresh_drop?: boolean;
   is_trending?: boolean;
   created_at?: string;
+  stock?: number;
 }
 
 export interface CartItem {

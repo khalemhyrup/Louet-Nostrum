@@ -56,6 +56,9 @@ export const ProductDetailPage: React.FC = () => {
   }, [selectedProductId, product]);
 
   const handleAddToBag = () => {
+    if (product.stock !== undefined && product.stock <= 0) {
+      return;
+    }
     if (!selectedSize) {
       setSizeError(true);
       // Auto scroll slightly to size grid or highlight it
@@ -199,14 +202,40 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Add to Bag and Favourite Actions */}
           <div className="flex flex-col space-y-3 pt-4" id="action-buttons-group">
+            {product.stock !== undefined && (
+              <div className="text-xs font-semibold px-1" id="detail-product-stock-status">
+                {product.stock <= 0 ? (
+                  <span className="text-[#d9381e] flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full bg-[#d9381e]" />
+                    Stok Habis (Out of Stock) — Hanya bisa dilihat saja
+                  </span>
+                ) : product.stock <= 3 ? (
+                  <span className="text-amber-600 flex items-center gap-1 animate-pulse">
+                    <span className="h-2 w-2 rounded-full bg-amber-600" />
+                    Hanya sisa {product.stock} barang lagi! (Sisa {product.stock} pasang!)
+                  </span>
+                ) : (
+                  <span className="text-emerald-600 flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                    Tersedia (Ready Stock — sisa {product.stock} items)
+                  </span>
+                )}
+              </div>
+            )}
+
             {/* Add to Bag Button */}
             <button
               onClick={handleAddToBag}
-              className="w-full bg-black hover:bg-gray-800 text-white font-extrabold text-sm py-4 rounded-full flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] cursor-pointer shadow-lg"
+              disabled={product.stock !== undefined && product.stock <= 0}
+              className={`w-full font-extrabold text-sm py-4 rounded-full flex items-center justify-center space-x-2 transition-all shadow-lg ${
+                product.stock !== undefined && product.stock <= 0
+                  ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed shadow-none'
+                  : 'bg-black hover:bg-gray-800 text-white cursor-pointer hover:scale-[1.01]'
+              }`}
               id="add-to-bag-cta-btn"
             >
               <ShoppingBag size={18} />
-              <span>Add to Bag</span>
+              <span>{product.stock !== undefined && product.stock <= 0 ? 'Stok Habis' : 'Add to Bag'}</span>
             </button>
 
             {/* Favourite Button */}

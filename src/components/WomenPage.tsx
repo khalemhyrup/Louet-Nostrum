@@ -252,40 +252,43 @@ export const WomenPage: React.FC = () => {
       </div>
 
       {/* 2. HIGH-IMPACT VIDEO/IMAGE BANNER */}
-      <div className="px-6 md:px-12 pt-4" id="women-hero-section">
-        <div className="relative w-full h-[450px] md:h-[640px] rounded-2xl overflow-hidden bg-neutral-900 flex items-center">
-          <img 
-            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1600&auto=format&fit=crop" 
-            alt="Nike Women Campaign" 
-            className="absolute inset-0 w-full h-full object-cover opacity-90 object-center transition-transform duration-1000"
-            referrerPolicy="no-referrer"
-          />
+      <div className="w-full" id="women-hero-section">
+        <div className="relative w-full h-[300px] sm:h-[450px] md:h-[640px] overflow-hidden bg-neutral-900 flex items-center">
+          <iframe
+            src="https://www.youtube.com/embed/VW2nUA7yrJw?autoplay=1&mute=1&loop=1&playlist=VW2nUA7yrJw&controls=0&showinfo=0&rel=0&iv_load_policy=3&playsinline=1"
+            title="YouTube video player"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="absolute inset-0 w-full h-full scale-[1.35] pointer-events-none opacity-85 object-cover"
+          ></iframe>
           {/* Bottom left overlay */}
           <div className="absolute inset-x-0 bottom-12 flex flex-col items-start px-8 md:px-16 z-10 text-white max-w-2xl">
-            <span className="text-xs font-bold tracking-wider uppercase mb-2 bg-black/40 px-3 py-1 rounded backdrop-blur-sm font-mono">Women's Elite</span>
+            <span className="text-xs font-bold tracking-wider uppercase mb-2 bg-black/40 px-3 py-1 rounded backdrop-blur-sm font-mono">Running Performance</span>
             <h1 className="text-4xl md:text-7xl font-black italic tracking-tighter uppercase leading-none mb-4" style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}>
-              RIP THE SCRIPT
+              FIND YOUR FAST
             </h1>
             <p className="text-sm md:text-base mb-6 text-neutral-200 leading-relaxed font-medium">
-              We wrote the story. Now rewrite yours on the pitch. Experience cutting edge responsive traction and control.
+              Experience ultimate responsiveness, lightweight support, and energy return engineered to power every single stride of your run.
             </p>
             <div className="flex flex-wrap gap-3">
               <button 
-                onClick={() => filterAndNavigate('Football')}
+                onClick={() => filterAndNavigate('Running')}
                 className="bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3 rounded-full cursor-pointer transition-all hover:scale-105"
               >
-                Shop Football
+                Shop Running
               </button>
               <button 
-                onClick={() => filterAndNavigate('Gear')}
+                onClick={() => filterAndNavigate('All Shoes')}
                 className="bg-transparent border border-white hover:bg-white/15 text-white font-bold text-sm px-6 py-3 rounded-full cursor-pointer transition-all"
               >
-                Explore Gear
+                Explore All
               </button>
             </div>
           </div>
           {/* Subtle dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
         </div>
       </div>
 
