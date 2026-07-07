@@ -22,8 +22,13 @@ export const ShoppingBagPage: React.FC = () => {
   const deliveryFee = subtotal >= deliveryThreshold || subtotal === 0 ? 0 : 50000;
   const totalAmount = subtotal + deliveryFee;
 
+  const hasOutOfStockItems = cart.some(item => item.product && item.product.stock !== undefined && item.product.stock <= 0);
+
   const handleCheckoutClick = () => {
     if (cart.length === 0) return;
+    if (hasOutOfStockItems) {
+      return;
+    }
     navigateTo('checkout');
   };
 
@@ -117,6 +122,12 @@ export const ShoppingBagPage: React.FC = () => {
                         <p className="text-xs text-gray-500 font-medium">{prod.category}</p>
                         <p className="text-xs text-gray-500 font-medium">Color: {item.color}</p>
                         <p className="text-xs text-gray-500 font-medium">Size: {item.size}</p>
+                        {prod.stock !== undefined && prod.stock <= 0 && (
+                          <p className="text-xs font-bold text-[#d9381e] mt-1 flex items-center gap-1" id={`out-of-stock-warning-${item.id}`}>
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#d9381e]" />
+                            Stok Habis (Out of Stock) — Harap hapus item ini untuk lanjut checkout
+                          </p>
+                        )}
                       </div>
 
                       {/* Quantity & Delete Controls */}
@@ -189,9 +200,20 @@ export const ShoppingBagPage: React.FC = () => {
 
               {/* Checkout CTA Buttons */}
               <div className="space-y-3 pt-2" id="summary-checkout-actions">
+                {hasOutOfStockItems && (
+                  <div className="bg-red-50 border border-red-100 rounded-xl p-3 text-xs text-[#d9381e] font-semibold flex flex-col gap-1" id="checkout-stock-error">
+                    <span>⚠️ Tidak bisa checkout</span>
+                    <span className="font-medium text-gray-600">Terdapat barang dengan stok habis di tas Anda. Silakan hapus barang tersebut untuk memproses pesanan.</span>
+                  </div>
+                )}
                 <button
                   onClick={handleCheckoutClick}
-                  className="w-full bg-black hover:bg-gray-800 text-white font-extrabold text-xs md:text-sm py-4 rounded-full flex items-center justify-center space-x-2 cursor-pointer transition-all hover:scale-[1.01]"
+                  disabled={hasOutOfStockItems}
+                  className={`w-full font-extrabold text-xs md:text-sm py-4 rounded-full flex items-center justify-center space-x-2 transition-all ${
+                    hasOutOfStockItems
+                      ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed shadow-none'
+                      : 'bg-black hover:bg-gray-800 text-white cursor-pointer hover:scale-[1.01]'
+                  }`}
                   id="member-checkout-btn"
                 >
                   <span>Member Checkout</span>
@@ -200,7 +222,12 @@ export const ShoppingBagPage: React.FC = () => {
 
                 <button
                   onClick={handleCheckoutClick}
-                  className="w-full bg-white hover:bg-gray-50 text-black font-extrabold text-xs md:text-sm py-4 rounded-full border border-gray-200 cursor-pointer transition-all"
+                  disabled={hasOutOfStockItems}
+                  className={`w-full font-extrabold text-xs md:text-sm py-4 rounded-full border transition-all ${
+                    hasOutOfStockItems
+                      ? 'bg-neutral-100 text-neutral-400 border-neutral-200 cursor-not-allowed'
+                      : 'bg-white hover:bg-gray-50 text-black border-gray-200 cursor-pointer'
+                  }`}
                   id="guest-checkout-btn"
                 >
                   Guest Checkout

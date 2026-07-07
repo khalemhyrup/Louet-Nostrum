@@ -44,68 +44,68 @@ export const MenPage: React.FC = () => {
 
   const spotlightItems: SpotlightItem[] = [
     {
-      name: 'Air Jordan 1 Low',
-      image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=300&auto=format&fit=crop'
+      name: 'Air Jordan 1',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/bbdfcb83-20a5-436c-b4d1-becd58853300/image.png'
     },
     {
       name: 'Dunk',
-      image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/ce953a3b-0c9f-49e6-8a58-2c80bb3bb811/image.png'
     },
     {
       name: 'Air Force 1',
-      image: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/72c3e7ab-276f-4251-a602-bc41d7ab5d6c/image.png'
     },
     {
       name: 'Golf',
-      image: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/7f6aa82c-b088-4e20-bfaf-f4fb6c34155f/image.png'
     },
     {
-      name: 'Vomero Plus',
-      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=300&auto=format&fit=crop'
+      name: 'Vomero',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/3aaf8e45-3035-4ba5-94ad-7cb792767191/image.png'
     },
     {
       name: 'Pegasus 42',
-      image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/02b2e1d8-b877-4ae0-82d1-c969fde8d2e0/image.png'
     },
     {
-      name: 'P-6000',
-      image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?q=80&w=300&auto=format&fit=crop'
+      name: 'Metcon',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/22e411f0-ddb6-43f4-a67b-14e8b9ef553c/image.png'
     },
     {
-      name: 'Air Max 95',
-      image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?q=80&w=300&auto=format&fit=crop'
+      name: 'Air Max',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/aea7042d-c78a-425c-8850-3f0791a24faf/image.png'
     },
     {
-      name: 'Sandals & Slides',
-      image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?q=80&w=300&auto=format&fit=crop'
+      name: 'Trail',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/935015cb-f9eb-4dc2-86ac-68726fabe7ae/image.png'
     },
     {
-      name: 'Free Metcon',
-      image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=300&auto=format&fit=crop'
+      name: 'Tennis',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/8efbc8b9-d7ed-431a-bd1b-f61ae8745022/image.png'
     },
     {
-      name: 'Look of Football',
-      image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=300&auto=format&fit=crop'
+      name: 'G.T. Cut 4',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/f388f93b-8241-43dc-9ec4-e472b2dd961e/image.png'
     },
     {
       name: '24.7 Collection',
-      image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/a4365a60-8737-4539-bf0a-3e09e264be1a/image.png'
     },
     {
-      name: 'NTK Jersey',
-      image: 'https://images.unsplash.com/photo-1517747614396-d21a78b850e8?q=80&w=300&auto=format&fit=crop'
+      name: 'Rejuven8',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/06a60416-08b4-4b15-947b-d42682aa4ead/image.png'
     },
     {
-      name: 'ACG',
-      image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=300&auto=format&fit=crop'
+      name: 'Retro Running',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/cfb1f1ed-a00b-4345-85fe-9fe87b6e3f3d/image.png'
     },
     {
-      name: 'Cortez',
-      image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=300&auto=format&fit=crop'
+      name: 'Shox',
+      image: 'https://static.nike.com/a/images/w_144,c_limit/62fddcc0-3f67-46b3-9a0c-534e48bd1c96/image.png'
     },
     {
       name: 'Zoom Vapor 12',
-      image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=300&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/w_144,c_limit/8efbc8b9-d7ed-431a-bd1b-f61ae8745022/image.png'
     }
   ];
 
@@ -119,7 +119,7 @@ export const MenPage: React.FC = () => {
     {
       name: 'Football',
       duration: '0:11',
-      image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=600&auto=format&fit=crop',
+      image: 'https://static.nike.com/a/images/f_auto,cs_srgb/w_1536,c_limit/073ecec5-c1c5-4308-8aae-3ea1924a205a/nike-football.jpg',
       actionLabel: 'Shop Football'
     },
     {
@@ -150,7 +150,7 @@ export const MenPage: React.FC = () => {
     {
       title: 'On-Court Mastery',
       subtitle: 'Unyielding responsive traction.',
-      image: 'https://images.unsplash.com/photo-1599586120429-902f6f2192f9?q=80&w=600&auto=format&fit=crop'
+      image: 'https://static.nike.com/a/images/f_auto/dpr_3.0,cs_srgb/h_368,c_limit/a9ef4286-5d9c-462f-abc0-a2e04cd039bc/nike-just-do-it.png'
     }
   ];
 
@@ -204,40 +204,43 @@ export const MenPage: React.FC = () => {
       </div>
 
       {/* 2. HIGH-IMPACT VIDEO/IMAGE BANNER */}
-      <div className="px-6 md:px-12 pt-4" id="men-hero-section">
-        <div className="relative w-full h-[450px] md:h-[640px] rounded-2xl overflow-hidden bg-neutral-900 flex items-center">
-          <img 
-            src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1600&auto=format&fit=crop" 
-            alt="Nike Football Stars" 
-            className="absolute inset-0 w-full h-full object-cover opacity-90 object-center transition-transform duration-1000"
-            referrerPolicy="no-referrer"
-          />
+      <div className="w-full" id="men-hero-section">
+        <div className="relative w-full h-[300px] sm:h-[450px] md:h-[640px] overflow-hidden bg-neutral-900 flex items-center">
+          <iframe
+            src="https://www.youtube.com/embed/IqgBn7sT6vI?autoplay=1&mute=1&loop=1&playlist=IqgBn7sT6vI&controls=0&showinfo=0&rel=0&iv_load_policy=3&playsinline=1"
+            title="YouTube video player"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="absolute inset-0 w-full h-full scale-[1.35] pointer-events-none opacity-85 object-cover"
+          ></iframe>
           {/* Bottom left overlay */}
           <div className="absolute inset-x-0 bottom-12 flex flex-col items-start px-8 md:px-16 z-10 text-white max-w-2xl">
-            <span className="text-xs font-bold tracking-wider uppercase mb-2 bg-black/40 px-3 py-1 rounded backdrop-blur-sm">Football Elite</span>
+            <span className="text-xs font-bold tracking-wider uppercase mb-2 bg-black/40 px-3 py-1 rounded backdrop-blur-sm">Streetwear Essentials</span>
             <h1 className="text-4xl md:text-7xl font-black italic tracking-tighter uppercase leading-none mb-4" style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}>
-              DID THE SCRIPT
+              REDEFINE CLASSICS
             </h1>
             <p className="text-sm md:text-base mb-6 text-neutral-200 leading-relaxed font-medium">
-              We wrote the story. Now rewrite yours on the pitch. Experience cutting edge responsive traction and control.
+              Designed for daily comfort and effortless style. Elevate your rotation with premium materials and iconic, timeless silhouettes.
             </p>
             <div className="flex flex-wrap gap-3">
               <button 
-                onClick={() => filterAndNavigate('Football')}
+                onClick={() => filterAndNavigate('Lifestyle')}
                 className="bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3 rounded-full cursor-pointer transition-all hover:scale-105"
               >
-                Shop Football
+                Shop Lifestyle
               </button>
               <button 
-                onClick={() => filterAndNavigate('Gear')}
+                onClick={() => filterAndNavigate('All Shoes')}
                 className="bg-transparent border border-white hover:bg-white/15 text-white font-bold text-sm px-6 py-3 rounded-full cursor-pointer transition-all"
               >
-                Explore Gear
+                Explore All
               </button>
             </div>
           </div>
           {/* Subtle dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
         </div>
       </div>
 
